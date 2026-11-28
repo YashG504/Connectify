@@ -1,6 +1,7 @@
 import { Server } from "socket.io";
 import http from "http";
 import express from "express";
+import jwt from "jsonwebtoken";
 import Channel from "../models/Channel.js";
 import User from "../models/User.js";
 
@@ -32,10 +33,32 @@ export const getReceiverSocketId = (userId) => {
   return userSocketMap[userId];
 };
 
+// Extract a specific cookie from the handshake headers
+const getCookie = (headers, name) => {
+  const cookieHeader = headers.cookie || "";
+  const match = cookieHeader.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : null;
+};
+
+// Socket.io authentication middleware — verifies the JWT httpOnly cookie
+io.use((socket, next) => {
+  try {
+    const token = getCookie(socket.handshake.headers, "jwt");
+    if (!token) {
+      return next(new Error("Authentication required"));
+    }
+    const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+    socket.userId = decoded.userId;
+    next();
+  } catch (err) {
+    return next(new Error("Invalid or expired token"));
+  }
+});
+
 io.on("connection", async (socket) => {
-  const userId = socket.handshake.query.userId;
-  
-  if (userId && userId !== "undefined") {
+  const userId = socket.userId;
+
+  if (userId) {
     userSocketMap[userId] = socket.id;
     io.emit("getOnlineUsers", Object.keys(userSocketMap));
     console.log(`User connected: ${userId} (socket: ${socket.id})`);

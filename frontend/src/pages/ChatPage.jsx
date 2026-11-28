@@ -414,7 +414,7 @@ const ChatPage = () => {
           </Link>
           <div className="avatar">
             <div className="w-10 rounded-full ring ring-offset-base-100 ring-offset-1 ring-1 ring-base-300">
-              <img src={targetUser.profilePic || "/avatar.png"} alt="avatar" />
+              <img src={targetUser.profilePic || "/i.png"} alt="avatar" />
             </div>
           </div>
           <div>
@@ -489,7 +489,7 @@ const ChatPage = () => {
                   <div className="chat-image avatar">
                     <div className="w-8 rounded-full">
                       <img
-                        src={isMe ? (authUser.profilePic || "/avatar.png") : (targetUser.profilePic || "/avatar.png")}
+                        src={isMe ? (authUser.profilePic || "/i.png") : (targetUser.profilePic || "/i.png")}
                         alt="avatar"
                       />
                     </div>
@@ -728,7 +728,7 @@ const ChatPage = () => {
               <p className="text-xs opacity-50 text-center py-4">No replies yet</p>
             ) : threadReplies.map(reply => (
               <div key={reply._id} className="flex gap-2">
-                <div className="avatar flex-shrink-0"><div className="w-6 rounded-full"><img src={reply.senderId?.profilePic || (reply.senderId === authUser._id ? authUser.profilePic : "/avatar.png")} alt="" /></div></div>
+                <div className="avatar flex-shrink-0"><div className="w-6 rounded-full"><img src={reply.senderId?.profilePic || (reply.senderId === authUser._id ? authUser.profilePic : "/i.png")} alt="" /></div></div>
                 <div>
                   <p className="text-xs font-medium">{reply.senderId?.fullName || (reply.senderId === authUser._id ? "You" : "User")}</p>
                   <p className="text-sm whitespace-pre-wrap">{reply.text}</p>

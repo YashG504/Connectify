@@ -139,33 +139,36 @@ export async function refreshAccessToken(req, res) {
   }
 }
 
+// Shared helper for profile updates (onboard + update-profile)
+async function updateUserProfileFields(userId, updates, isOnboarding = false) {
+  const allowedFields = ["fullName", "bio", "jobTitle", "preferredLanguage", "location", "profilePic"];
+  const filtered = {};
+  for (const field of allowedFields) {
+    if (updates[field] !== undefined) {
+      filtered[field] = updates[field];
+    }
+  }
+
+  // If profilePic is a base64 data URI, upload to Cloudinary
+  if (filtered.profilePic && filtered.profilePic.startsWith("data:image/")) {
+    const uploadResult = await cloudinary.uploader.upload(filtered.profilePic, {
+      folder: "connectify/avatars",
+      transformation: [{ width: 200, height: 200, crop: "fill", gravity: "face" }],
+    });
+    filtered.profilePic = uploadResult.secure_url;
+  }
+
+  if (isOnboarding) {
+    filtered.isOnboarded = true;
+  }
+
+  return await User.findByIdAndUpdate(userId, filtered, { new: true }).select("-password");
+}
+
 // 6. ONBOARD
 export async function onboard(req, res) {
   try {
-    const allowedFields = ["fullName", "bio", "jobTitle", "preferredLanguage", "location", "profilePic"];
-    const updates = {};
-    for (const field of allowedFields) {
-      if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
-      }
-    }
-
-    // If profilePic is a base64 data URI, upload to Cloudinary
-    if (updates.profilePic && updates.profilePic.startsWith("data:image/")) {
-      const uploadResult = await cloudinary.uploader.upload(updates.profilePic, {
-        folder: "connectify/avatars",
-        transformation: [{ width: 200, height: 200, crop: "fill", gravity: "face" }],
-      });
-      updates.profilePic = uploadResult.secure_url;
-    }
-
-    updates.isOnboarded = true;
-
-    const updatedUser = await User.findByIdAndUpdate(
-      req.user._id,
-      updates,
-      { new: true }
-    ).select("-password");
+    const updatedUser = await updateUserProfileFields(req.user._id, req.body, true);
     res.status(200).json(updatedUser);
   } catch (error) {
     console.error("Error in onboard controller:", error.message);
@@ -176,31 +179,10 @@ export async function onboard(req, res) {
 // 7. UPDATE PROFILE
 export const updateProfile = async (req, res) => {
   try {
-    const allowedFields = ["fullName", "bio", "jobTitle", "preferredLanguage", "location", "profilePic"];
-    const updates = {};
-    for (const field of allowedFields) {
-      if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
-      }
-    }
-
-    // If profilePic is a base64 data URI, upload to Cloudinary
-    if (updates.profilePic && updates.profilePic.startsWith("data:image/")) {
-      const uploadResult = await cloudinary.uploader.upload(updates.profilePic, {
-        folder: "connectify/avatars",
-        transformation: [{ width: 200, height: 200, crop: "fill", gravity: "face" }],
-      });
-      updates.profilePic = uploadResult.secure_url;
-    }
-
-    const updatedUser = await User.findByIdAndUpdate(
-      req.user._id,
-      updates, 
-      { new: true }
-    ).select("-password");
+    const updatedUser = await updateUserProfileFields(req.user._id, req.body, false);
     res.status(200).json(updatedUser);
   } catch (error) {
-    console.log("Error in updateProfile:", error);
+    console.error("Error in updateProfile:", error.message);
     res.status(500).json({ message: "Internal Server Error" });
   }
 };

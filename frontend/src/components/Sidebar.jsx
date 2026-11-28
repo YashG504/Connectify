@@ -173,7 +173,7 @@ const Sidebar = () => {
                 >
                   <div className="avatar">
                     <div className="w-6 rounded-full">
-                      <img src={otherUser?.profilePic || "/avatar.png"} alt="" />
+                      <img src={otherUser?.profilePic || "/i.png"} alt="" />
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -268,7 +268,7 @@ const Sidebar = () => {
                 >
                   <div className="avatar relative flex-shrink-0">
                     <div className="w-8 rounded-full">
-                      <img src={friend.profilePic || "/avatar.png"} alt={friend.fullName} />
+                      <img src={friend.profilePic || "/i.png"} alt={friend.fullName} />
                     </div>
                     {friendOnline && (
                       <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-success border-2 border-base-200 rounded-full" />

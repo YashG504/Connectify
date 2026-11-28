@@ -20,8 +20,8 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       refetchOnWindowFocus: true, // Automatically re-fetches when user returns to tab
-      refetchInterval: 30000,     // Auto-refresh all queries every 30 seconds
-      refetchIntervalInBackground: true, // Continue polling even when tab is not active
+      refetchInterval: false,     // Disabled aggressive global polling (set per-query where needed)
+      refetchIntervalInBackground: false, // Do not poll when tab is hidden
       staleTime: 1000 * 60 * 2,    // Data is considered fresh for 2 minutes
       retry: 1,
     },

@@ -68,7 +68,7 @@ const NotificationsPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className="avatar w-14 h-14 rounded-full bg-base-300 overflow-hidden">
-                            <img src={request.sender.profilePic || "/avatar.png"} alt={request.sender.fullName} />
+                            <img src={request.sender.profilePic || "/i.png"} alt={request.sender.fullName} />
                           </div>
                           <div>
                             <h3 className="font-semibold">{request.sender.fullName}</h3>
@@ -121,7 +121,7 @@ const NotificationsPage = () => {
                       <div className="flex items-start gap-4">
                         <div className="avatar mt-1 size-12 rounded-full overflow-hidden">
                           <img
-                            src={notification.recipient.profilePic || "/avatar.png"}
+                            src={notification.recipient.profilePic || "/i.png"}
                             alt={notification.recipient.fullName}
                           />
                         </div>

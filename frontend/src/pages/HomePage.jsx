@@ -120,7 +120,7 @@ const HomePage = () => {
                     <div className="card-body p-5 space-y-4">
                       <div className="flex items-center gap-3">
                         <div className="avatar size-16 rounded-full overflow-hidden">
-                          <img src={user.profilePic || "/avatar.png"} alt={user.fullName} />
+                          <img src={user.profilePic || "/i.png"} alt={user.fullName} />
                         </div>
                         <h3 className="font-semibold text-lg">{user.fullName}</h3>
                       </div>

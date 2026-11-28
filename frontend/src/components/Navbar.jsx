@@ -106,7 +106,7 @@ const Navbar = () => {
                 onClick={() => document.getElementById('profile_modal').showModal()}
               >
                 <div className="w-9 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                  <img src={userData?.profilePic || "/avatar.png"} alt="User" onError={(e) => e.target.src="/avatar.png"} />
+                  <img src={userData?.profilePic || "/i.png"} alt="User" onError={(e) => e.target.src="/i.png"} />
                 </div>
               </div>
 
@@ -128,7 +128,7 @@ const Navbar = () => {
           <div className="flex flex-col items-center gap-4">
             <div className="avatar">
                <div className="w-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                 <img src={userData?.profilePic || "/avatar.png"} alt="Profile" onError={(e) => e.target.src="/avatar.png"} />
+                 <img src={userData?.profilePic || "/i.png"} alt="Profile" onError={(e) => e.target.src="/i.png"} />
                </div>
             </div>
 

@@ -224,7 +224,7 @@ const ChannelPage = () => {
                     <div className="flex items-center gap-3">
                       <div className="avatar">
                         <div className="w-10 rounded-full">
-                          <img src={friend.profilePic || "/avatar.png"} alt="avatar" />
+                          <img src={friend.profilePic || "/i.png"} alt="avatar" />
                         </div>
                       </div>
                       <span className="font-medium">{friend.fullName}</span>
@@ -270,7 +270,7 @@ const ChannelPage = () => {
               <div key={msg._id} className={`chat ${isMe ? "chat-end" : "chat-start"} group`}>
                 <div className="chat-image avatar">
                   <div className="w-8 rounded-full shadow-sm">
-                    <img src={msg.senderId?.profilePic || "/avatar.png"} alt="avatar" />
+                    <img src={msg.senderId?.profilePic || "/i.png"} alt="avatar" />
                   </div>
                 </div>
                 
