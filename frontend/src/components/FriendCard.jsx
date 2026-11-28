@@ -28,7 +28,7 @@ const FriendCard = ({ friend, unreadCount }) => {
         <div className="flex items-center gap-3 mb-3">
           <div className="avatar size-12 relative">
             <img 
-              src={friend.profilePic || "/avatar.png"} 
+              src={friend.profilePic || "/i.png"} 
               alt={friend.fullName} 
               className="rounded-full object-cover"
             />

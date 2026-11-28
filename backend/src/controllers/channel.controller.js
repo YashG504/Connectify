@@ -162,6 +162,14 @@ export const sendChannelMessage = async (req, res, next) => {
     
     let imageUrl;
     if (image) {
+      if (!image.startsWith("data:image/")) {
+        return res.status(400).json({ message: "Image must be a valid data URI" });
+      }
+      // Rough base64 size check (~5MB max)
+      const approxSize = (image.length * 3) / 4 / 1024 / 1024;
+      if (approxSize > 5) {
+        return res.status(400).json({ message: "Image too large (max 5MB)" });
+      }
       // Upload base64 image to cloudinary
       const uploadResponse = await cloudinary.uploader.upload(image);
       imageUrl = uploadResponse.secure_url;

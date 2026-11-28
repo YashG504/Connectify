@@ -9,7 +9,7 @@ const router = express.Router();
 // Public routes with rate limiting and validation
 router.post("/signup", authLimiter, signupValidation, signup);
 router.post("/login", authLimiter, loginValidation, login);
-router.post("/logout", logout);
+router.post("/logout", protectRoute, logout);
 
 // Refresh token route — no protectRoute middleware needed (access token is expired)
 router.post("/refresh", authLimiter, refreshAccessToken);

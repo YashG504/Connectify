@@ -1,5 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import Message from "../models/Message.js";
+import User from "../models/User.js";
+import Channel from "../models/Channel.js";
 
 // Lazy initialization to avoid crash if env var is set but SDK init fails
 let ai;
@@ -69,6 +71,12 @@ export const summarizeChat = async (req, res) => {
     const { id: userToChatId } = req.params;
     const myId = req.user._id;
 
+    // Verify friendship — only friends can summarize their DM conversation
+    const currentUser = await User.findById(myId);
+    if (!currentUser || !currentUser.friends.includes(userToChatId)) {
+      return res.status(403).json({ error: "You can only summarize conversations with your friends" });
+    }
+
     // Rate limit check
     if (!checkRateLimit(req.user._id)) {
       return res.status(429).json({ error: "Too many AI requests. Please wait a moment." });
@@ -122,6 +130,13 @@ export const summarizeChannel = async (req, res) => {
     if (!ai) return res.status(503).json({ error: "AI service unavailable" });
 
     const { id: channelId } = req.params;
+    const myId = req.user._id;
+
+    // Verify channel membership
+    const channel = await Channel.findById(channelId);
+    if (!channel || !channel.members.includes(myId)) {
+      return res.status(403).json({ error: "You must be a member of this channel to summarize it" });
+    }
 
     // Rate limit check
     if (!checkRateLimit(req.user._id)) {
